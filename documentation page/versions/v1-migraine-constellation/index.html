@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Migraine Constellation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <header class="panel header">
+    <h1>Migraine <span>Constellation</span></h1>
+    <p class="sub">400 patients — every star is one person's headache, mapped from clinical records</p>
+  </header>
+
+  <section class="panel controls">
+    <p class="label">light up a symptom constellation</p>
+    <div class="chips">
+      <button class="chip" data-symptom="Nausea">Nausea</button>
+      <button class="chip" data-symptom="Vomit">Vomiting</button>
+      <button class="chip" data-symptom="Phonophobia">Phonophobia</button>
+      <button class="chip" data-symptom="Photophobia">Photophobia</button>
+      <button class="chip chip-all" data-symptom="">Clear</button>
+    </div>
+    <p class="label">sort by intensity</p>
+    <div class="chips">
+      <button class="chip" data-intensity="1">Mild</button>
+      <button class="chip" data-intensity="2">Medium</button>
+      <button class="chip" data-intensity="3">Severe</button>
+      <button class="chip" data-intensity="0">n/a</button>
+      <button class="chip chip-all" data-intensity="">Clear</button>
+    </div>
+    <p class="label">arrangement</p>
+    <button id="layout-btn" class="chip chip-all">✦ spiral by age</button>
+  </section>
+
+  <aside class="panel stats" id="stats"></aside>
+
+  <aside class="panel detail" id="detail"></aside>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <footer class="panel legend">
+    <div class="leg"><span class="dot i1"></span>mild</div>
+    <div class="leg"><span class="dot i2"></span>medium</div>
+    <div class="leg"><span class="dot i3"></span>severe</div>
+    <div class="leg"><span class="dot i0"></span>n/a</div>
+    <div class="sep"></div>
+    <div class="leg">size = duration × intensity</div>
+    <div class="leg"><span class="dot ring"></span>bilateral</div>
+    <div class="leg"><span class="dot dash"></span>pressing pain</div>
+    <div class="leg"><span class="dot sat"></span>orbiting dots = symptoms</div>
+    <div class="sep"></div>
+    <div class="hint">hover a star · click one for the chart · click empty space for a ripple</div>
+  </footer>
+
+  <script src="sketch.js"></script>
+</body>
+</html>

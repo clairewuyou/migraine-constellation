@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Migraine Constellation — Process Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="hero">
+    <a class="back" href="../index.html">← back to the visualization</a>
+    <a class="back" href="versions.html" style="margin-left:18px;">all versions →</a>
+    <h1>Migraine <span>Constellation</span></h1>
+    <p class="sub">process documentation — how 400 clinical headache records became a night sky</p>
+    <div class="meta">
+      <span class="chip">400 patients</span>
+      <span class="chip">10 columns</span>
+      <span class="chip">p5.js 1.9</span>
+      <span class="chip">Sep 29 → Nov 3, 2026</span>
+      <span class="chip">sketch.js · 537 lines</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= THE IDEA ======================= -->
+    <section class="panel">
+      <p class="label">the idea</p>
+      <h2>From chart to constellation</h2>
+      <p>Migraine Constellation maps a clinical migraine dataset — 400 patients, ten columns of symptoms
+      and attack characteristics — as a night sky. Every patient is a star: its colour encodes pain
+      intensity, its size encodes attack duration, small satellites orbit it for each reported symptom,
+      and its position places it by age and attack frequency.</p>
+      <p>The rule that shaped everything else: <em>filters don't just highlight — they rearrange space.</em>
+      Choosing a symptom dims every non-matching star and draws a glowing constellation line through the
+      ones that remain. Choosing an intensity physically re-bands the whole field into horizontal strata.
+      And one button folds the entire scatter into a golden-angle spiral, ordered by age.</p>
+    </section>
+
+    <!-- ======================= TIMELINE ======================= -->
+    <section class="panel">
+      <p class="label">timeline</p>
+      <h2>Five stages, one folder</h2>
+      <p class="note">Reconstructed from the project folder's own file history.</p>
+
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date"><span class="t-dot d1"></span>Sep 29</div>
+          <div class="t-body">
+            <h3>Groundwork — learning the stack</h3>
+            <p>An earlier p5.js experiment in the same course folder, the <em>2018 Central Park Squirrel
+            Census</em> rendered as illustrated story cards, established the working method this project
+            reuses end to end: <code>loadTable()</code> pulls a CSV, the canvas fills the window, and
+            HTML/CSS panels float above the sketch.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date"><span class="t-dot d2"></span>Oct 6</div>
+          <div class="t-body">
+            <h3>The dataset arrives</h3>
+            <p><code>migraine_data-selected-columns.csv</code> is placed in the project folder — 400 rows,
+            ten clinical columns: age, attack frequency and duration, pain location and character,
+            intensity, and four yes/no symptom flags. Everything the final piece shows is already in
+            this one file.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date"><span class="t-dot d3"></span>Oct 27</div>
+          <div class="t-body">
+            <h3>The build</h3>
+            <p>The whole visualization lands in a single <code>sketch.js</code>: an <code>Orb</code> class
+            for the stars, pre-rendered glow sprites, the scatter axes, symptom and intensity filters,
+            the spiral layout, ripples, tooltips and the detail card — the full feature set described
+            below.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date"><span class="t-dot d4"></span>Oct 29</div>
+          <div class="t-body">
+            <h3>Review — captures of the working build</h3>
+            <p>Three screenshots recorded during a working session, preserved below in
+            <a href="#captures">process captures</a>.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-date"><span class="t-dot d5"></span>Nov 3</div>
+          <div class="t-body">
+            <h3>Final polish</h3>
+            <p><code>index.html</code> and <code>style.css</code> get their last pass: the four floating
+            panels (header, controls, stats, legend), the Space Grotesk typeface, chip styling with
+            per-symptom colours, the sliding detail card, and the responsive rules for small screens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CAPTURES ======================= -->
+    <section class="panel" id="captures">
+      <p class="label">process captures</p>
+      <h2>Working states, Oct 29</h2>
+      <p class="note">Screenshots taken during a working session on the finished build.</p>
+      <div class="captures">
+        <figure>
+          <img src="images/capture-1.png" alt="Process capture 1 — working build, Oct 29, 2026" />
+          <figcaption>capture 1 — working build, Oct 29</figcaption>
+        </figure>
+        <figure>
+          <img src="images/capture-2.png" alt="Process capture 2 — working build, Oct 29, 2026" />
+          <figcaption>capture 2 — working build, Oct 29</figcaption>
+        </figure>
+        <figure>
+          <img src="images/capture-3.png" alt="Process capture 3 — working build, Oct 29, 2026" />
+          <figcaption>capture 3 — working build, Oct 29</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================= ITERATIONS ======================= -->
+    <section class="panel">
+      <p class="label">iterations</p>
+      <h2>Six decisions visible in the final code</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>From chart to sky</h3>
+          <p>The default view is still a scatter plot — age across, attacks per month up — but nothing
+          about it reads as a chart: no grid, no points. Glowing stars on a dark field, with only faint
+          tick marks at the edges (<code>drawAxes</code>).</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>A star that carries five facts</h3>
+          <p>Size = duration × intensity. Colour = intensity. A solid ring = bilateral pain. A dashed
+          ring = pressing pain. Orbiting satellites = reported symptoms. One glyph, five encodings —
+          documented in the <a href="#anatomy">anatomy of a star</a>.</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Filters that rearrange space</h3>
+          <p>Symptom chips dim non-matching stars to ~7% opacity and connect the survivors with glowing
+          constellation lines, sorted left to right. Intensity chips lift matching stars into horizontal
+          bands — severe at the top, unspecified near the bottom (<code>INTENSITY_BANDS</code>).</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>Spiral by age</h3>
+          <p>The layout button re-flows all 400 stars along a golden-angle phyllotaxis spiral
+          (<code>idx × 2.39996 rad</code> ≈ 137.5°), youngest at the centre. With a symptom filter
+          active, the spiral expands outward to make room for the constellation lines.</p>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>A sky that responds</h3>
+          <p>Clicking empty space fires a ripple shockwave that physically pushes nearby stars. Every
+          star drifts on a small random jitter and twinkles at a rate set by its attack frequency.
+          Hovering draws a slowly rotating dashed reticle around a star.</p>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>Hybrid rendering</h3>
+          <p>The canvas draws the sky; the interface is plain DOM — chips, stats bar, tooltip, and a
+          detail card that slides in with a pulsing orb whose heartbeat quickens with severity:
+          1.2&nbsp;s for severe, 2.6&nbsp;s for unspecified.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= ANATOMY ======================= -->
+    <section class="panel" id="anatomy">
+      <p class="label">reading the sky</p>
+      <h2>Anatomy of a star</h2>
+      <div class="anatomy">
+        <div class="a-row">
+          <span class="a-demo"><i class="dot i1"></i><i class="dot i2"></i><i class="dot i3"></i><i class="dot i0"></i></span>
+          <div><h4>Colour — intensity</h4><p>mild (blue) · medium (purple) · severe (red) · unspecified (grey)</p></div>
+        </div>
+        <div class="a-row">
+          <span class="a-demo sizes"><i></i><i class="mid"></i><i class="big"></i></span>
+          <div><h4>Size — duration × intensity</h4><p>base 7 / 10 / 14 px by duration band, scaled 0.75–1.3 by intensity</p></div>
+        </div>
+        <div class="a-row">
+          <span class="a-demo"><i class="dot ring"></i></span>
+          <div><h4>Solid ring — bilateral pain</h4><p>Location = 2</p></div>
+        </div>
+        <div class="a-row">
+          <span class="a-demo"><i class="dot dash"></i></span>
+          <div><h4>Dashed ring — pressing pain</h4><p>Character = 2 (pulsating pain gets no ring)</p></div>
+        </div>
+        <div class="a-row">
+          <span class="a-demo sats"><i class="sat s1"></i><i class="sat s2"></i><i class="sat s3"></i><i class="sat s4"></i></span>
+          <div><h4>Satellites — the four symptoms</h4><p>nausea (teal) · vomiting (violet) · phonophobia (yellow) · photophobia (sky); orbit speed rises with attack frequency</p></div>
+        </div>
+        <div class="a-row">
+          <span class="a-demo"><i class="dot pulse"></i></span>
+          <div><h4>Twinkle — frequency</h4><p>radius oscillates at 0.9 + frequency × 0.14 rad/s</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= INTERACTION ======================= -->
+    <section class="panel">
+      <p class="label">using it</p>
+      <h2>Interaction guide</h2>
+      <div class="rows">
+        <div class="row"><span class="k">hover a star</span><span>a tooltip appears — patient number, age, frequency, intensity, duration, pain character</span></div>
+        <div class="row"><span class="k">click a star</span><span>a detail card slides in with a pulsing orb and the patient's full record</span></div>
+        <div class="row"><span class="k">click empty space</span><span>a ripple shockwave expands and pushes nearby stars aside</span></div>
+        <div class="row"><span class="k">symptom chips</span><span>build a constellation: matching stars glow, non-matching fade, a line connects them all</span></div>
+        <div class="row"><span class="k">intensity chips</span><span>the field re-bands into horizontal strata by severity</span></div>
+        <div class="row"><span class="k">layout button</span><span>scatter (age × frequency) ⇄ spiral by age</span></div>
+      </div>
+    </section>
+
+    <!-- ======================= DATA ======================= -->
+    <section class="panel">
+      <p class="label">the data</p>
+      <h2>Dataset & data dictionary</h2>
+      <div class="stats-row">
+        <div class="stat"><b>400</b><small>patients</small></div>
+        <div class="stat"><b>236</b><small>severe</small></div>
+        <div class="stat"><b>136</b><small>medium</small></div>
+        <div class="stat"><b>8</b><small>mild</small></div>
+        <div class="stat"><b>20</b><small>unspecified</small></div>
+        <div class="stat"><b>395</b><small>w/ nausea</small></div>
+        <div class="stat"><b>129</b><small>w/ vomiting</small></div>
+      </div>
+      <table>
+        <thead><tr><th>column</th><th>values</th><th>becomes in the sky</th></tr></thead>
+        <tbody>
+          <tr><td>Age</td><td>14 – 86</td><td>x position · spiral radius (young = centre)</td></tr>
+          <tr><td>Frequency</td><td>8 bands, 1–4/mo → >120/mo</td><td>y position · twinkle & orbit speed</td></tr>
+          <tr><td>Duration</td><td>1: 1–72 h · 2: >72 h · 3: 4–72 h</td><td>base size 7 / 10 / 14</td></tr>
+          <tr><td>Intensity</td><td>0–3: unspecified → severe</td><td>colour · size scale 0.85 / 0.75 / 1.0 / 1.3</td></tr>
+          <tr><td>Location</td><td>1: unilateral · 2: bilateral</td><td>solid ring</td></tr>
+          <tr><td>Character</td><td>1: pulsating · 2: pressing</td><td>dashed ring</td></tr>
+          <tr><td>Nausea · Vomit · Phonophobia · Photophobia</td><td>0 / 1</td><td>satellites · constellation filters</td></tr>
+        </tbody>
+      </table>
+      <p class="note quirk">Quirk kept as-is: the source encoding's duration bands 1 (1–72 h) and 3
+      (4–72 h) overlap; they are simply mapped to different sizes.</p>
+    </section>
+
+    <!-- ======================= UNDER THE HOOD ======================= -->
+    <section class="panel">
+      <p class="label">under the hood</p>
+      <h2>How the sky is drawn</h2>
+      <ul class="hood">
+        <li><b>Glow without blur.</b> Five 160&nbsp;px radial-gradient sprites are pre-rendered at setup
+        (one per intensity colour) and stamped with <code>image()</code> — cheap enough for 400 stars
+        per frame.</li>
+        <li><b>Everything eases.</b> Star positions <code>lerp()</code> toward their target at 6% per
+        frame, so filter changes and layout swaps glide instead of snapping.</li>
+        <li><b>Golden angle.</b> The spiral places patient <i>n</i> at <code>n × 2.39996</code> radians —
+        the phyllotaxis angle sunflowers use.</li>
+        <li><b>Ripple physics.</b> Each active ripple pushes stars along the radial direction with a
+        falloff of <code>30 × k × (1 − age)</code>, so the wave pushes once and dies.</li>
+        <li><b>Constellations.</b> Matching stars are sorted by x and joined with a single
+        <code>beginShape()</code> polyline — first with a coloured <code>shadowBlur</code> glow, then a
+        thin white core on top.</li>
+        <li><b>Hybrid UI.</b> The canvas does hover hit-testing every frame; chips, stats, tooltip and
+        the detail card are ordinary DOM elements styled in <code>style.css</code>.</li>
+      </ul>
+    </section>
+
+    <!-- ======================= FILES ======================= -->
+    <section class="panel files">
+      <p class="label">the artifact</p>
+      <h2>What's in the folder</h2>
+      <div class="rows">
+        <div class="row"><span class="k">index.html</span><span>64 lines — structure, four floating panels, legend</span></div>
+        <div class="row"><span class="k">sketch.js</span><span>537 lines — the entire sky: data, Orb class, layouts, UI wiring</span></div>
+        <div class="row"><span class="k">style.css</span><span>250 lines — panels, chips, detail card, tooltip, responsive rules</span></div>
+        <div class="row"><span class="k">migraine_data-selected-columns.csv</span><span>400 patients × 10 clinical columns</span></div>
+      </div>
+    </section>
+
+    <!-- ======================= EXHIBITION ======================= -->
+    <section class="panel" id="exhibition">
+      <p class="label">exhibition</p>
+      <h2>The final exhibition</h2>
+      <p class="note">Photographs taken at the final exhibition — Nov 3, 2026. Originals live in
+      <code>photos in the final exhibition/</code> at the project root.</p>
+      <div class="captures four">
+        <figure>
+          <img src="photo/final-exhibition-1.jpg" alt="Final exhibition photo 1 — Migraine Constellation" />
+          <figcaption>final exhibition — photo 1</figcaption>
+        </figure>
+        <figure>
+          <img src="photo/final-exhibition-2.jpg" alt="Final exhibition photo 2 — Migraine Constellation" />
+          <figcaption>final exhibition — photo 2</figcaption>
+        </figure>
+        <figure>
+          <img src="photo/final-exhibition-3.jpg" alt="Final exhibition photo 3 — Migraine Constellation" />
+          <figcaption>final exhibition — photo 3</figcaption>
+        </figure>
+        <figure>
+          <img src="photo/final-exhibition-4.jpg" alt="Final exhibition photo 4 — Migraine Constellation" />
+          <figcaption>final exhibition — photo 4</figcaption>
+        </figure>
+      </div>
+
+      <p class="label" style="margin-top:26px;">prints</p>
+      <p class="note">Print files prepared for the show.</p>
+      <div class="captures four">
+        <figure>
+          <img src="photo/print-1.jpg" alt="Exhibition print 1 — Migraine Constellation" />
+          <figcaption>print 1</figcaption>
+        </figure>
+        <figure>
+          <img src="photo/print-2.jpg" alt="Exhibition print 2 — Migraine Constellation" />
+          <figcaption>print 2</figcaption>
+        </figure>
+        <figure>
+          <img src="photo/print-3.jpg" alt="Exhibition print 3 — Migraine Constellation" />
+          <figcaption>print 3</figcaption>
+        </figure>
+        <figure>
+          <img src="photo/print-4.jpg" alt="Exhibition print 4 — Migraine Constellation" />
+          <figcaption>print 4</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Migraine Constellation — process documentation · Tech A · project 2 · <a href="../index.html">open the visualization</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var imgs = Array.prototype.slice.call(document.querySelectorAll('.captures img'));
+      if (!imgs.length) return;
+      var cur = 0;
+
+      var lb = document.createElement('div');
+      lb.id = 'lightbox';
+      lb.hidden = true;
+      lb.innerHTML =
+        '<button class="lb-close" aria-label="close">✕</button>' +
+        '<button class="lb-arrow lb-prev" aria-label="previous">←</button>' +
+        '<img alt="">' +
+        '<button class="lb-arrow lb-next" aria-label="next">→</button>' +
+        '<p class="lb-cap"><span class="lb-count"></span><span class="lb-text"></span></p>';
+      document.body.appendChild(lb);
+
+      var lbImg = lb.querySelector('img');
+      var lbText = lb.querySelector('.lb-text');
+      var lbCount = lb.querySelector('.lb-count');
+
+      function show(i) {
+        cur = (i + imgs.length) % imgs.length;
+        var img = imgs[cur];
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        var fig = img.closest('figure');
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        lbText.textContent = cap ? cap.textContent : img.alt;
+        lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+      }
+      function open(i) { show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; }
+      function close() { lb.hidden = true; document.body.style.overflow = ''; }
+
+      imgs.forEach(function (img, i) {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', function () { open(i); });
+      });
+      lb.querySelector('.lb-close').addEventListener('click', close);
+      lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(cur - 1);
+        else if (e.key === 'ArrowRight') show(cur + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
